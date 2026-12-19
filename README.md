@@ -28,7 +28,27 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+```c
+#include <stdio.h>
+#include <limits.h>
+
+int main(void) {
+    unsigned int num, binary[sizeof(unsigned int) * CHAR_BIT];
+    int i = 0;
+    if (scanf("%u", &num) != 1) return 1;
+    do {
+        binary[i++] = num % 2;
+        num /= 2;
+    } while (num > 0);
+    while (i > 0) printf("%u", binary[--i]);
+    printf("\n");
+    return 0;
+}
+```
 # Output:
+```text
+1101
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +87,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a[10][10], rows, cols, found = 0;
+    if (scanf("%d %d", &rows, &cols) != 2 || rows < 1 || rows > 10 || cols < 1 || cols > 10) return 1;
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            if (scanf("%d", &a[i][j]) != 1) return 1;
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            int saddle = 1;
+            for (int k = 0; k < cols; k++)
+                if (a[i][k] < a[i][j]) saddle = 0;
+            for (int k = 0; k < rows; k++)
+                if (a[k][j] > a[i][j]) saddle = 0;
+            if (saddle) {
+                printf("Saddle point: %d at row %d, column %d\n", a[i][j], i + 1, j + 1);
+                found = 1;
+            }
+        }
+    }
+    if (!found) printf("No saddle point\n");
+    return 0;
+}
+```
 # Output:
+```text
+Saddle point: 7 at row 3, column 1
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +150,25 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char s[100], d[100];
+    if (!fgets(s, sizeof s, stdin)) return 1;
+    s[strcspn(s, "\n")] = '\0';
+    size_t n = strlen(s);
+    for (size_t i = 0; i < n; i++) d[i] = s[n - 1 - i];
+    d[n] = '\0';
+    printf("%s\n", d);
+    return 0;
+}
+```
 # Output:
+```text
+olleh
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +202,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char s[100];
+    int count[256] = {0}, visited[256] = {0};
+    if (!fgets(s, sizeof s, stdin)) return 1;
+    s[strcspn(s, "\n")] = '\0';
+    for (int i = 0; s[i]; i++) count[(unsigned char)s[i]]++;
+    for (int i = 0; s[i]; i++) {
+        unsigned char ch = (unsigned char)s[i];
+        if (!visited[ch]) {
+            printf("%c: %d\n", ch, count[ch]);
+            visited[ch] = 1;
+        }
+    }
+    return 0;
+}
+```
 # Output:
+```text
+a: 1
+p: 2
+l: 1
+e: 1
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +262,30 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char str[100], words[50][100];
+    int count = 0;
+    if (!fgets(str, sizeof str, stdin)) return 1;
+    char *word = strtok(str, " \n\t");
+    while (word) {
+        int duplicate = 0;
+        for (int i = 0; i < count; i++)
+            if (strcmp(words[i], word) == 0) duplicate = 1;
+        if (!duplicate && count < 50) strcpy(words[count++], word);
+        word = strtok(NULL, " \n\t");
+    }
+    for (int i = 0; i < count; i++) printf("%s%s", i ? " " : "", words[i]);
+    printf("\n");
+    return 0;
+}
+```
 # Output:
+```text
+one two three
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
-
